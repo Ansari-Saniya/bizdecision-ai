@@ -14,6 +14,39 @@ These diagrams show the planned design from the college project. Not every part 
 ## ER Diagram
 ![ER diagram of BizDecision AI](ER-diagram.png)
 
+## Screenshots
+
+### Login page
+![Login page](login.png)
+
+### Dashboard
+![Dashboard](dashboard.png)
+
+### Business Category
+![Business Category](Business.png)
+
+### Idea Recommender
+![Idea Recommender](idea.png)
+
+### Dashboard
+![Idea Recommender](idea2.png)
+
+### Compare Business
+![Compare Business](compare.png)
+
+### Profit Calculator
+![Profit Calculator](profit.png)
+
+### Risk Analyzer
+![Risl Analyzer](Risk.png)
+
+### My Reports
+![My Reports](report.png)
+
+
+
+
+
 ## Team and my role
 This was a group project with 4 members.
 
