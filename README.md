@@ -12,6 +12,9 @@ HTML, Tailwind CSS, JavaScript, Python Flask, MySQL, Google Gemini API.
 ## ER Diagram
 ![ER diagram of BizDecision AI](ER-diagram.png)
 
+## Project diagrams
+These diagrams show the planned design from the college project. Not every part is connected to the database in this original version. Completing this is one of the planned improvements.
+
 ## Team and my role
 This was a group project with 4 members.
 
