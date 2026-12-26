@@ -25,7 +25,7 @@ These diagrams show the planned design from the college project. Not every part 
 ### Business Category
 ![Business Category](Business.png)
 
-### Dashboard
+### Idea Recommender
 ![Idea Recommender](idea2.png)
 
 ### Compare Business
