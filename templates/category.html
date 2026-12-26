@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Tech Business Directory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #010409;
+            --card-blue: #0d1117;
+            --neon-blue: #58a6ff;
+            --deep-royal: #1f6feb;
+            --text-silver: #c9d1d9;
+            --nav-height: 80px; /* Slightly taller for better spacing */
+        }
+
+        body {
+            background: linear-gradient(-45deg, #5c096c, #02c8ff, #4d0357, #012766);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            color: white;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 100px 20px 60px 20px; /* Adjusted top padding for fixed nav */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- UPDATED NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(1, 4, 9, 0.85); /* Slightly darker for contrast */
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            justify-content: space-between; /* LOGO LEFT, HOME RIGHT */
+            align-items: center;
+            padding: 0 50px;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: white;
+        }
+
+        .home-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .home-link:hover {
+            background: var(--neon-blue);
+            color: #010409;
+            box-shadow: 0 0 20px rgba(88, 166, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- REST OF YOUR ORIGINAL STYLES UNCHANGED --- */
+        h1 {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--text-silver);
+            text-shadow: 0 0 15px var(--deep-royal);
+            margin-bottom: 60px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 35px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+            nav { padding: 0 25px; }
+        }
+        @media (max-width: 600px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .logo-text { font-size: 1.4rem; }
+        }
+
+        .biz-card {
+            background: var(--card-blue);
+            border-radius: 15px;
+            border: 1px solid #30363d;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            min-height: 280px;
+        }
+
+        .biz-card:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(88, 166, 255, 0.2);
+            transform: scale(1.03);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 300px; 
+            object-fit: cover; 
+            filter: grayscale(30%) brightness(90%);
+            transition: 0.3s;
+            display: block;
+        }
+
+        .biz-card:hover .card-img { filter: grayscale(0%) brightness(100%); }
+        .card-content { padding: 25px; }
+        .glowing-pulse { animation: pulseGlow 0.6s ease-out; }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0px var(--neon-blue); border-color: var(--neon-blue); }
+            50% { box-shadow: 0 0 40px var(--neon-blue); border-color: white; }
+            100% { box-shadow: 0 0 10px var(--neon-blue); border-color: var(--neon-blue); }
+        }
+
+        .biz-card h3 { color: var(--neon-blue); letter-spacing: 1px; margin-top: 0; font-size: 1.4rem; }
+
+        .side-panel {
+            position: fixed;
+            top: 0; right: -100%;
+            width: 500px; max-width: 100%; height: 100vh;
+            background: #0d1117;
+            border-left: 3px solid var(--deep-royal);
+            z-index: 2000;
+            transition: 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            padding: 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            box-shadow: -20px 0 50px rgba(0,0,0,0.8);
+        }
+
+        .side-panel.active { right: 0; }
+        #panelImg {
+            width: 100%; height: 220px;
+            object-fit: cover; border-radius: 10px;
+            margin-bottom: 20px; border: 1px solid var(--neon-blue);
+        }
+
+        .close-btn {
+            background: none; color: var(--neon-blue);
+            border: 1px solid var(--neon-blue); padding: 8px 20px;
+            cursor: pointer; border-radius: 4px;
+            margin-bottom: 20px; font-weight: bold;
+        }
+
+        .section-header {
+            color: var(--neon-blue); font-size: 0.85rem;
+            text-transform: uppercase; font-weight: bold;
+            margin-top: 25px; display: block;
+        }
+
+        .section-text {
+            display: block; margin: 8px 0;
+            color: var(--text-silver); line-height: 1.6;
+            font-size: 1rem; white-space: pre-line;
+        }
+
+        .side-panel::-webkit-scrollbar { width: 5px; }
+        .side-panel::-webkit-scrollbar-thumb { background: var(--deep-royal); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-text">
+            BizDecision <span style="color: #818cf8;">AI</span>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="home-link">
+            <i class="fa-solid fa-house-chimney"></i>
+            <span>Back to Home</span>
+        </a>
+    </nav>
+
+    <h1> BUSINESS CATEGORIES 2026</h1>
+
+    <div class="grid-container" id="bizGrid"></div>
+
+    <div class="side-panel" id="sidePanel">
+        <div style="margin-top: 30px; border: 1px solid #30363d; padding: 15px; border-radius: 10px;">
+    <span class="section-header">AI Business Consultant</span>
+    <input type="text" id="aiInput" placeholder="Ask about this business..." 
+           style="width: 100%; padding: 10px; margin-top: 10px; background: #010409; color: white; border: 1px solid var(--deep-royal);">
+    <button onclick="askAI()" style="margin-top: 10px; background: var(--deep-royal); color: white; border: none; padding: 10px; cursor: pointer; width: 100%;">
+        Get Expert Advice
+    </button>
+    <p id="aiResponse" class="section-text" style="font-style: italic; font-size: 0.9rem;"></p>
+</div>
+        <button class="close-btn" onclick="closePanel()">× CLOSE DETAILS</button>
+        <img id="panelImg" src="" alt="Business Image">
+        <h2 id="vTitle" style="color:white; margin-top:0;"></h2>
+        <hr style="border: 0; border-top: 1px solid #30363d;">
+
+        <span class="section-header">Material Required</span>
+        <span class="section-text" id="vMaterials"></span>
+
+        <span class="section-header">Estimated Investment</span>
+        <span class="section-text" id="vInvest"></span>
+
+        <span class="section-header">Time Required</span>
+        <span class="section-text" id="vTime"></span>
+
+        <span class="section-header">Required Skills</span>
+        <span class="section-text" id="vSkills"></span>
+
+        <span class="section-header">Future Scope</span>
+        <span class="section-text" id="vFuture"></span>
+        <a href="#" id="vYT" target="_blank" class="yt-btn">▶ Watch Video</a>
+    </div>
+
+    <script>
+        async function askAI() {
+    const bizTitle = document.getElementById('vTitle').innerText;
+    const question = document.getElementById('aiInput').value;
+    const responseText = document.getElementById('aiResponse');
+
+    if (!question) {
+        responseText.innerText = "Please enter a question!";
+        return;
+    }
+
+    responseText.style.color = "var(--neon-blue)";
+    responseText.innerText = "Consulting AI Advisor...";
+
+    try {
+        // Use a relative path '/chat' instead of the full URL.
+        // This ensures Flask picks up the request correctly.
+        const response = await fetch('/chat', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json' 
+            },
+            body: JSON.stringify({ 
+                business: bizTitle, 
+                question: question 
+            })
+        });
+        
+        if (!response.ok) {
+            throw new Error(`Server returned ${response.status}`);
+        }
+
+        const data = await response.json();
+        
+        // Display the AI reply
+        responseText.style.color = "var(--text-silver)";
+        responseText.innerText = data.reply;
+
+    } catch (error) {
+        console.error("Connection Error:", error);
+        responseText.style.color = "#ff4444";
+        responseText.innerText = "Connection Error: Is app.py running in PowerShell?";
+    }
+}
+        const categories = [
+            {
+                title: "Content Creation",
+                image: "https://i.pinimg.com/1200x/7b/d5/c9/7bd5c9f881673759f6ed012e8ad152ea.jpg",
+                materials: "High-resolution camera, noise-canceling mic, and ring lights.\nAI-driven video editing tools and spatial computing headsets.",
+                invest: "$1,500 - $3,000 for hardware and software subs.\nBudget for social media promotion and branding.",
+                time: "40 hours/week for strategy and high-quality production.\nDaily: 6 hours for community engagement and trends.",
+                skills: "Hook-based storytelling and viral video mechanics.\nProficiency in AI avatars and deep-learning video tools.",
+                future: "Shift towards fully immersive VR channels and AI-personalized content.",
+                yt: "https://www.youtube.com/results?search_query=content+creation+strategies+2026",
+                btnText: "▶ Watch Ideas & Strategy"
+            },
+            {
+                title: "Cloud Kitchen",
+                image: "https://i.pinimg.com/1200x/01/8f/78/018f78abebec9ed76530d7d7e6f4cb1f.jpg",
+                materials: "Commercial kitchen equipment and food-grade safety tools.\nIntegration with delivery APIs (Swiggy, Zomato, UberEats).",
+                invest: "$5,000 - $12,000 for space rental, licenses, and raw materials.\nHigh emphasis on packaging design and marketing.",
+                time: "50 hours/week for kitchen management and order logistics.\nDaily: 10 hours during peak dining hours.",
+                skills: "Menu engineering, food cost analysis, and hygiene compliance.\nDigital marketing for local hyper-targeting.",
+                future: "Automation via robotic kitchen assistants and hyper-local drone delivery.",
+                yt: "https://www.youtube.com/results?search_query=cloud+kitchen+setup+guide",
+                btnText: "▶ Watch Recipe & Setup Tutorials"
+            },
+            {
+                title: "Teaching",
+                image: "https://i.pinimg.com/736x/c7/2e/ff/c72eff5eb0b106b573a56ca9b1b30761.jpg",
+                materials: "Interactive whiteboard, LMS platform, and HD webcam.\nAI tutoring bots for automated student support.",
+                invest: "$500 - $1,500 for platform fees and high-speed internet.\nBudget for course curriculum design and digital ads.",
+                time: "25 hours/week for live sessions and curriculum building.\nWeekly: 5 hours for student assessment and feedback.",
+                skills: "Subject matter expertise and engaging public speaking.\nAbility to use gamification and AR in educational delivery.",
+                future: "Personalized AI-led adaptive learning paths and global virtual classrooms.",
+                yt: "https://www.youtube.com/results?search_query=online+course+creation+tutorial",
+                btnText: "▶ Watch Teaching Methods"
+            },
+            {
+                title: "E-Commerce",
+                image: "https://i.pinimg.com/736x/64/81/89/64818941cd9a121628586b806c6b63b7.jpg",
+                materials: "Inventory management software and reliable 3PL logistics partnership.\nAI-powered storefront and SEO tools.",
+                invest: "$3,000 - $7,500 for initial stock and warehouse infrastructure.\nMarketing funds for Google and TikTok social commerce.",
+                time: "35 hours/week for sourcing products and store optimization.\nDaily: 4 hours for customer support and fulfillment.",
+                skills: "Data analytics for buyer behavior and supply chain management.\nCopywriting and Conversion Rate Optimization (CRO).",
+                future: "Live-stream shopping and blockchain-verified sustainable supply chains.",
+                yt: "https://www.youtube.com/results?search_query=ecommerce+business+ideas+2026",
+                btnText: "▶ Watch Business Ideas"
+            },
+            {
+                title: "Digital Marketing",
+                image: "https://i.pinimg.com/736x/0f/5c/0a/0f5c0ad2e98f72ed4cad463300123361.jpg",
+                materials: "Ad manager accounts (Meta, Google) and SEO auditing suites.\nAI graphic tools and marketing automation software.",
+                invest: "$1,000 - $2,500 for software licenses and a professional website.\nReserve for testing client campaigns and outreach.",
+                time: "30 hours/week for campaign tracking and data reporting.\nWeekly: 8 hours for client strategy and acquisition.",
+                skills: "Advanced data analysis, PPC management, and brand psychology.\nUnderstanding of privacy-first advertising (cookieless tracking).",
+                future: "Zero-party data strategies and hyper-personalized AI marketing funnels.",
+                yt: "https://www.youtube.com/results?search_query=digital+marketing+masterclass+2026",
+                btnText: "▶ Watch Marketing Tutorial"
+            },
+            {
+                title: "Freelancing",
+                image: "https://i.pinimg.com/736x/7b/f8/35/7bf8353524be26fc6592123eb8cd8416.jpg",
+                materials: "High-spec workstation and reliable cloud storage subscriptions.\nTime-tracking software and professional communication tools (Slack/Zoom).",
+                invest: "$1,500 - $4,000 for hardware and niche-specific certifications.\nCosts for professional portfolios and lead-generation tools.",
+                time: "40 hours/week including project delivery and client search.\n10 hours/week for continuous skill upskilling.",
+                skills: "Time management, professional networking, and negotiation.\nTechnical expertise in your chosen niche (Coding, Writing, etc).",
+                future: "Decentralized work platforms (Web3) and high-level AI orchestration roles.",
+                yt: "https://www.youtube.com/results?search_query=how+to+start+high+ticket+freelancing",
+                btnText: "▶ Watch Portfolio Guide"
+            },
+            {
+                title: "Web Designing",
+                image: "https://i.pinimg.com/736x/5a/f8/c2/5af8c2c5d21275aff74c4f10ba1a68bb.jpg",
+                materials: "Design software (Figma/Adobe XD) and code editors (VS Code).\nPremium hosting for staging sites and UI/UX testing tools.",
+                invest: "$2,000 - $5,000 for high-end design hardware and asset licenses.\nWebsite maintenance and domain hosting fees.",
+                time: "35 hours/week for design sprints and front-end development.\nWeekly: 10 hours for client revision meetings.",
+                skills: "UI/UX design principles, responsive coding, and SEO.\nUnderstanding of Web 3.0 interfaces and 3D web elements.",
+                future: "No-code AI development and immersive 3D spatial web design.",
+                yt: "https://www.youtube.com/results?search_query=modern+web+design+trends+2026",
+                btnText: "▶ Watch UI/UX Tutorial"
+            },
+            {
+                title: "Cyber Security",
+                image: "https://i.pinimg.com/736x/c8/03/a3/c803a36967c66f3155c696d82b0a0e2d.jpg",
+                materials: "Encrypted hardware, VPN servers, and penetration testing tools.\nVirtual machines for safe threat simulation.",
+                skills: "Ethical hacking, network architecture, and cryptography.\nIncident response management and risk assessment.",
+                future: "Rise of AI-driven cyber defense and quantum-resistant encryption.",
+                yt: "https://www.youtube.com/results?search_query=ethical+hacking+business+guide+2026",
+                btnText: "▶ Watch Security Tutorial"
+            },
+            {
+                title: "AI Solutions",
+                image: "https://i.pinimg.com/1200x/68/a9/d5/68a9d560a790566204a15fa7039ae085.jpg",
+                materials: "LLM API access, GPU-accelerated computing, and automation middleware.\nData cleaning tools and model monitoring platforms.",
+                invest: "$2,500 - $5,500 for computational costs and developer licenses.\nMarketing for enterprise-level automation consulting.",
+                time: "45 hours/week for custom model fine-tuning and deployment.\nWeekly: 10 hours for AI research and ethics auditing.",
+                skills: "Machine learning, prompt engineering, and API orchestration.\nBusiness process mapping for automation efficiency.",
+                future: "Shift from general AI tools to hyper-specialized autonomous business agents.",
+                yt: "https://www.youtube.com/results?search_query=ai+business+solutions+2026",
+                btnText: "▶ Watch AI Tutorials"
+            }
+        ];
+
+        const grid = document.getElementById('bizGrid');
+        const panel = document.getElementById('sidePanel');
+
+        categories.forEach(biz => {
+            const card = document.createElement('div');
+            card.className = 'biz-card';
+            card.innerHTML = `
+                <img src="${biz.image}" class="card-img" alt="${biz.title}">
+                <div class="card-content">
+                    <h3>${biz.title}</h3>
+                    <p style="color:#484f58; font-size:0.8rem; margin-bottom:0;">TRENDING 2026</p>
+                </div>
+            `;
+            
+            card.onclick = () => {
+                document.querySelectorAll('.biz-card').forEach(c => c.classList.remove('glowing-pulse'));
+                card.classList.add('glowing-pulse');
+                openPanel(biz);
+            };
+            grid.appendChild(card);
+        });
+
+        function openPanel(biz) {
+            document.getElementById('vTitle').innerText = biz.title;
+            document.getElementById('panelImg').src = biz.image;
+            document.getElementById('vMaterials').innerText = biz.materials;
+            document.getElementById('vInvest').innerText = biz.invest;
+            document.getElementById('vTime').innerText = biz.time;
+            document.getElementById('vSkills').innerText = biz.skills;
+            document.getElementById('vFuture').innerText = biz.future;
+            
+            const ytBtn = document.getElementById('vYT');
+            ytBtn.href = biz.yt;
+            ytBtn.innerText = biz.btnText;
+
+            panel.classList.add('active');
+        }
+
+        function closePanel() {
+            panel.classList.remove('active');
+            document.querySelectorAll('.biz-card').forEach(c => c.classList.remove('glowing-pulse'));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Calculator - BizDecision AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(-45deg, #4e0363, #340839, #090659, #08034e);
+            background-size: 400% 400%;
+            animation: gradientMove 10s ease infinite;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        aside {
+            background: rgba(15, 23, 42, 0.8) !important;
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+            color: #a5b4fc !important;
+        }
+
+        .sidebar-active { 
+            background: linear-gradient(90deg, #4F46E5, #7c3aed) !important; 
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+            color: white !important;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6) !important;
+            backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.1) !important;
+            color: #f8fafc !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.5) !important;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .input-box { 
+            width: 100%; 
+            padding: 0.75rem 1rem; 
+            border: 1px solid rgba(139, 92, 246, 0.3); 
+            border-radius: 0.75rem; 
+            background: rgba(15, 23, 42, 0.5); 
+            color: white;
+            outline: none; 
+            transition: all 0.2s ease; 
+        }
+
+        .input-box:focus { 
+            border-color: #8b5cf6; 
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4); 
+        }
+
+        .input-label { display: block; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.375rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        
+        header {
+            background: rgba(15, 23, 42, 0.5) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .glow-text { text-shadow: 0 0 10px rgba(139, 92, 246, 0.5); }
+    </style>
+</head>
+<body class="flex min-h-screen">
+
+    <aside class="w-64 text-gray-300 flex flex-col p-5 shrink-0">
+        <div class="mb-12">
+            <div class="text-2xl font-bold tracking-tight">BizDecision <span style="color: #818cf8;">AI</span></div>
+            <p class="text-xs text-gray-500">Smart Decisions, Better Future</p>
+        </div>
+
+        <nav id="sidebar-nav" class="flex-1 space-y-2.5 relative">
+            <div id="nav-indicator" class="absolute left-0 w-full h-[44px] transition-all duration-300 ease-out pointer-events-none sidebar-active opacity-0 rounded-lg"></div>
+
+            <a href="javascript:void(0)" data-url="/dashboard" class="nav-link relative z-10 flex items-center gap-3 p-3 text-gray-400 rounded-lg">
+                <i class="fas fa-chart-line w-5"></i> Dashboard
+            </a>
+            <a href="javascript:void(0)" data-url="/risk" class="nav-link relative z-10 flex items-center gap-3 p-3 text-gray-400 rounded-lg">
+                <i class="fas fa-shield-alt w-5"></i> Risk Analyzer
+            </a>
+            <a href="javascript:void(0)" data-url="/compare" class="nav-link relative z-10 flex items-center gap-3 p-3 text-gray-400 rounded-lg">
+                <i class="fas fa-balance-scale w-5"></i> Compare Business
+            </a>
+            <a href="javascript:void(0)" data-url="/p" class="nav-link relative z-10 flex items-center gap-3 p-3 text-white rounded-lg">
+                <i class="fas fa-calculator w-5"></i> Profit Calculator 
+            </a>
+            <a href="javascript:void(0)" data-url="/reports" class="nav-link relative z-10 flex items-center gap-3 p-3 text-gray-400 rounded-lg">
+                <i class="fas fa-file-invoice w-5"></i> My Reports 
+            </a>
+            <a href="javascript:void(0)" data-url="/ideas" class="nav-link relative z-10 flex items-center gap-3 p-3 text-gray-400 rounded-lg">
+                <i class="fas fa-wand-magic-sparkles w-5"></i> Idea Recommender 
+            </a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto">
+        <header class="flex justify-between items-center px-10 py-6 sticky top-0 z-40">
+            <div class="flex items-center gap-4">
+                <i data-lucide="calculator" class="w-10 h-10 text-indigo-400 bg-indigo-500/20 p-2 rounded-xl border border-indigo-500/30"></i>
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white">Profit Calculator</h2>
+                    <p class="text-sm text-gray-400">Analyze your monthly business performance.</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="px-10 py-10 grid grid-cols-12 gap-8">
+            <div class="col-span-12 lg:col-span-4 glass-panel p-8 rounded-3xl shadow-xl h-fit">
+                <div class="flex items-center gap-3 mb-8">
+                    <span class="w-8 h-8 bg-indigo-500/20 text-indigo-400 font-extrabold flex items-center justify-center rounded-lg text-sm border border-indigo-500/30">1.</span>
+                    <h3 class="text-xl font-bold text-white uppercase tracking-wider">Input Section</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="input-label">Monthly Revenue (₹)</label>
+                        <input type="number" id="revenue" value="50000" class="input-box">
+                    </div>
+                    <div>
+                        <label class="input-label">Cost of Goods (₹)</label>
+                        <input type="number" id="cost" value="20000" class="input-box">
+                    </div>
+                    <div>
+                        <label class="input-label">Operating Expenses (₹)</label>
+                        <input type="number" id="expenses" value="8000" class="input-box">
+                    </div>
+                    <div>
+                        <label class="input-label">Initial Investment (₹)</label>
+                        <input type="number" id="investment" value="80000" class="input-box">
+                    </div>
+                    <div>
+                        <label class="input-label">Tax Rate (%)</label>
+                        <input type="number" id="tax" value="25" class="input-box">
+                    </div>
+                    <button onclick="calculateProfit()" class="w-full mt-4 bg-indigo-600 hover:bg-indigo-500 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2.5 transition shadow-lg active:scale-95">
+                        CALCULATE NOW
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-8 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div class="glass-panel p-6 rounded-2xl border-t-4 border-t-emerald-500">
+                        <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Net Profit</p>
+                        <h4 id="resNetProfit" class="text-xl font-black text-emerald-400 glow-text">₹0</h4>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border-t-4 border-t-blue-500">
+                        <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Margin</p>
+                        <h4 id="resMargin" class="text-xl font-black text-blue-400">0%</h4>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border-t-4 border-t-orange-500">
+                        <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Break-Even</p>
+                        <h4 id="resBreakeven" class="text-xl font-black text-orange-400">0 Mos</h4>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border-t-4 border-t-purple-500">
+                        <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Rev vs Cost</p>
+                        <h4 id="resRatio" class="text-xl font-black text-purple-400 uppercase">0k/0k</h4>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                    <div class="xl:col-span-8 glass-panel p-8 rounded-3xl shadow-xl">
+                        <h3 class="text-sm font-bold mb-6 uppercase tracking-widest text-indigo-300">Growth Projection</h3>
+                        <div class="h-[250px]">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="xl:col-span-4 glass-panel p-8 rounded-3xl shadow-xl flex flex-col items-center justify-center text-center">
+                        <h3 class="text-xs font-bold text-gray-400 mb-6 uppercase">Health Score</h3>
+                        <div class="relative flex items-center justify-center">
+                            <svg class="w-32 h-32 transform -rotate-90">
+                                <circle cx="64" cy="64" r="58" stroke="currentColor" stroke-width="8" fill="transparent" class="text-white/10" />
+                                <circle id="scoreCircle" cx="64" cy="64" r="58" stroke="currentColor" stroke-width="8" fill="transparent" stroke-dasharray="364.4" stroke-dashoffset="364.4" class="text-indigo-500 transition-all duration-1000" />
+                            </svg>
+                            <span id="scoreText" class="absolute text-2xl font-black text-white">0%</span>
+                        </div>
+                        <div id="healthBadge" class="mt-6 px-4 py-1.5 bg-gray-500/20 text-gray-400 text-[10px] font-bold rounded-full border border-gray-500/30">
+                            ● PENDING
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl border-l-4 border-l-indigo-500 bg-indigo-500/5">
+                    <div class="flex gap-4">
+                        <i data-lucide="sparkles" class="text-indigo-400 w-6 h-6 shrink-0"></i>
+                        <div>
+                            <h4 class="text-sm font-bold text-indigo-300 mb-2 uppercase">AI Suggestions</h4>
+                            <p id="res-insight" class="text-xs text-gray-400 leading-relaxed">
+                                Enter your data and calculate to receive personalized AI business insights.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. INITIALIZATION & SIDEBAR
+        // ==========================================
+        lucide.createIcons();
+        const indicator = document.getElementById('nav-indicator');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sidebarNav = document.getElementById('sidebar-nav');
+
+        function moveIndicator(element) {
+            if (!indicator || !element) return;
+            indicator.style.opacity = '1';
+            indicator.style.top = `${element.offsetTop}px`;
+            indicator.style.height = `${element.offsetHeight}px`;
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('mouseenter', () => moveIndicator(link));
+            link.addEventListener('click', () => {
+                const url = link.getAttribute('data-url');
+                if (url && url !== "javascript:void(0)") window.location.href = url;
+            });
+        });
+
+        if (sidebarNav) {
+            sidebarNav.addEventListener('mouseleave', () => {
+                const activeLink = document.querySelector('.text-white.relative.z-10');
+                if (activeLink) moveIndicator(activeLink);
+            });
+        }
+
+        // ==========================================
+        // 2. CHART CONFIGURATION
+        // ==========================================
+        let growthChart;
+        function initChart() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'],
+                    datasets: [{
+                        label: 'Projected Net Profit',
+                        data: [0, 0, 0, 0, 0, 0],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#8b5cf6'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
+                        x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+                    }
+                }
+            });
+        }
+
+        function updateChart(newVal) {
+            if(!growthChart) return;
+            const newData = Array.from({length: 6}, (_, i) => newVal * (1 + (i * 0.15)));
+            growthChart.data.datasets[0].data = newData;
+            growthChart.update();
+        }
+
+        // ==========================================
+        // 3. CORE LOGIC
+        // ==========================================
+        function calculateProfit() {
+            const rev = parseFloat(document.getElementById('revenue').value) || 0;
+            const cost = parseFloat(document.getElementById('cost').value) || 0;
+            const exp = parseFloat(document.getElementById('expenses').value) || 0;
+            const inv = parseFloat(document.getElementById('investment').value) || 0;
+            const taxRate = parseFloat(document.getElementById('tax').value) || 0;
+
+            // Calculations
+            const grossProfit = rev - cost;
+            const netBeforeTax = grossProfit - exp;
+            const taxAmount = (netBeforeTax > 0) ? (netBeforeTax * taxRate) / 100 : 0;
+            const netProfit = netBeforeTax - taxAmount;
+            const margin = rev > 0 ? (netProfit / rev) * 100 : 0;
+            const breakEven = netProfit > 0 ? (inv / netProfit).toFixed(1) : "N/A";
+
+            // 1. Update UI Stat Cards
+            document.getElementById('resNetProfit').innerText = `₹${netProfit.toLocaleString()}`;
+            document.getElementById('resMargin').innerText = `${margin.toFixed(0)}%`;
+            document.getElementById('resBreakeven').innerText = `${breakEven} Mos`;
+            document.getElementById('resRatio').innerText = `${(rev/1000).toFixed(0)}k / ${(cost/1000).toFixed(0)}k`;
+
+            const netProfitEl = document.getElementById('resNetProfit');
+            if (netProfit < 0) {
+                netProfitEl.classList.replace('text-emerald-400', 'text-red-400');
+            } else {
+                netProfitEl.classList.replace('text-red-400', 'text-emerald-400');
+            }
+
+            // 2. Update Health Score
+            updateHealthScore(margin, netProfit, breakEven);
+
+            // 3. Update AI Insights
+            updateAIInsights(margin, netProfit, breakEven, exp, rev);
+
+            // 4. Update Chart
+            updateChart(netProfit);
+        }
+
+        function updateHealthScore(margin, netProfit, breakEven) {
+            let score = 0;
+            
+            if (netProfit > 0) score += 40;
+            if (margin > 20) score += 30;
+            if (margin > 40) score += 10;
+            if (breakEven !== "N/A" && parseFloat(breakEven) < 12) score += 20;
+
+            // Update Progress Circle
+            const circle = document.getElementById('scoreCircle');
+            const text = document.getElementById('scoreText');
+            const badge = document.getElementById('healthBadge');
+            
+            const radius = circle.r.baseVal.value;
+            const circumference = 2 * Math.PI * radius;
+            const offset = circumference - (score / 100) * circumference;
+            
+            circle.style.strokeDashoffset = offset;
+            text.innerText = `${score}%`;
+
+            // Update Badge Color
+            if (score >= 70) {
+                badge.className = "mt-6 px-4 py-1.5 bg-emerald-500/20 text-emerald-400 text-[10px] font-bold rounded-full border border-emerald-500/30";
+                badge.innerText = "● HEALTHY";
+            } else if (score >= 40) {
+                badge.className = "mt-6 px-4 py-1.5 bg-orange-500/20 text-orange-400 text-[10px] font-bold rounded-full border border-orange-500/30";
+                badge.innerText = "● WARNING";
+            } else {
+                badge.className = "mt-6 px-4 py-1.5 bg-red-500/20 text-red-400 text-[10px] font-bold rounded-full border border-red-500/30";
+                badge.innerText = "● CRITICAL";
+            }
+        }
+
+        function updateAIInsights(margin, netProfit, breakEven, expenses, revenue) {
+            const insightEl = document.getElementById('res-insight');
+            let message = "";
+
+            if (netProfit <= 0) {
+                message = "Your business is currently operating at a loss. Focus on reducing 'Cost of Goods' or 'Operating Expenses' immediately to reach a positive cash flow.";
+            } else if (margin < 15) {
+                message = "Your profit margin is thin. Consider a small price increase or negotiate better rates with suppliers to improve your bottom line.";
+            } else if (expenses > (revenue * 0.4)) {
+                message = "Operating expenses are consuming a large chunk of revenue. Audit your fixed costs and look for automation tools to lower overhead.";
+            } else if (parseFloat(breakEven) < 6) {
+                message = "Excellent recovery rate! With a break-even under 6 months, you should consider reinvesting 20% of profits into aggressive marketing.";
+            } else {
+                message = "Stable performance detected. To scale, focus on customer retention strategies and diversifying your high-margin product offerings.";
+            }
+
+            insightEl.innerText = message;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const activeLink = document.querySelector('.text-white.relative.z-10');
+            if (activeLink) moveIndicator(activeLink);
+            initChart();
+            calculateProfit(); // Initial calculation
+        });
+    </script>
+</body>
+</html>

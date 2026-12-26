@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIZ DECISION AI - Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: #020617;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .bg-container {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2940&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            animation: subtleZoom 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes subtleZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, 
+                rgba(15, 23, 42, 0.9) 0%, 
+                rgba(30, 27, 75, 0.8) 50%, 
+                rgba(76, 29, 149, 0.4) 100%);
+        }
+
+        .main-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        }
+
+        .input-glow-wrapper {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            position: relative;
+        }
+
+        .input-glow-wrapper:hover {
+            background: rgba(139, 92, 246, 0.05);
+            border-color: #a78bfa;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 
+                        inset 0 0 10px rgba(139, 92, 246, 0.1);
+        }
+
+        .input-glow-wrapper:focus-within {
+            background: rgba(30, 41, 59, 0.6);
+            border-color: #60a5fa;
+            box-shadow: 0 0 25px rgba(96, 165, 250, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .brand-gradient {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.6);
+            transform: translateY(-2px) scale(1.01);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="w-full max-w-5xl main-card rounded-[2.5rem] flex flex-col md:flex-row overflow-hidden m-4">
+        
+        <div class="w-full md:w-5/12 p-12 flex flex-col justify-between">
+            <div>
+                <h1 class="text-3xl font-black brand-gradient tracking-tighter">BizDecision Ai</h1>
+            </div>
+
+            <div class="space-y-6">
+                <h2 class="text-5xl font-bold text-white leading-tight">Grow with <br><span class="text-indigo-400">AI</span></h2>
+                <p class="text-gray-400 text-lg leading-relaxed">"You're on the right path—smart decision today builds successful business tomorrow"</p>
+                
+                <div class="flex gap-2">
+                    <div class="w-12 h-1 bg-indigo-500 rounded-full"></div>
+                    <div class="w-3 h-1 bg-white/10 rounded-full"></div>
+                    <div class="w-3 h-1 bg-white/10 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full md:w-7/12 p-10 lg:p-16 bg-slate-900/30">
+            <h3 class="text-2xl font-bold text-white mb-8">Register</h3>
+
+            <form id="loginForm" class="space-y-5">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="input-glow-wrapper rounded-2xl p-4">
+                        <label class="block text-[10px] font-bold text-indigo-300 uppercase tracking-widest mb-1">First Name</label>
+                        <input type="text" id="firstName" placeholder="John" class="w-full bg-transparent text-white outline-none text-sm" required>
+                    </div>
+                    <div class="input-glow-wrapper rounded-2xl p-4">
+                        <label class="block text-[10px] font-bold text-indigo-300 uppercase tracking-widest mb-1">Last Name</label>
+                        <input type="text" id="lastName" placeholder="Doe" class="w-full bg-transparent text-white outline-none text-sm" required>
+                    </div>
+                </div>
+
+                <div class="input-glow-wrapper rounded-2xl p-4">
+                    <label class="block text-[10px] font-bold text-indigo-300 uppercase tracking-widest mb-1">Email</label>
+                    <input type="email" id="email" placeholder="j.doe@company.com" class="w-full bg-transparent text-white outline-none text-sm" required>
+                </div>
+
+                <div class="input-glow-wrapper rounded-2xl p-4">
+                    <label class="block text-[10px] font-bold text-indigo-300 uppercase tracking-widest mb-1">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" class="w-full bg-transparent text-white outline-none text-sm" required>
+                </div>
+
+                <div class="input-glow-wrapper rounded-xl p-4 flex items-center gap-3 cursor-pointer">
+                    <input type="checkbox" id="terms" class="h-4 w-4 bg-slate-800 border-white/10 rounded text-indigo-500 focus:ring-0" required>
+                    <label for="terms" class="text-[11px] text-gray-400 cursor-pointer">Verify authority and terms.</label>
+                </div>
+
+                <button type="submit" class="w-full submit-btn text-white font-bold py-5 rounded-2xl shadow-lg mt-2">
+                    REGISTER NOW
+                </button>
+
+            
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='login.js') }}"></script>
+</body>
+</html>

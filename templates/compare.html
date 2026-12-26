@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizDecision AI - Compare Business</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(-45deg, #02143e, #6e136b, #041c54, #21024b);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            color: #f8fafc;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        aside {
+            background: rgba(15, 23, 42, 0.8) !important;
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        #nav-indicator {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #4F46E5, #7c3aed) !important; 
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .nav-link:hover {
+            transform: translateX(5px);
+            color: white !important;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6) !important;
+            backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.1) !important;
+            color: #f8fafc !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        input, select {
+            background: rgba(15, 23, 42, 0.6) !important;
+            border: 1px solid rgba(139, 92, 246, 0.3) !important;
+            color: white !important;
+            outline: none !important;
+        }
+
+        input:focus, select:focus {
+            border-color: #8b5cf6 !important;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+        }
+
+        .custom-table thead { background: rgba(15, 23, 42, 0.8); }
+        .custom-table th { color: #a5b4fc; }
+        .custom-table td { border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: #cbd5e1; }
+
+        header {
+            background: rgba(15, 23, 42, 0.4) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen">
+
+    <aside class="w-64 text-gray-300 flex flex-col p-5 shrink-0">
+        <div class="mb-12">
+            <div class="text-2xl font-bold tracking-tight">BizDecision <span style="color: #818cf8;">AI</span></div>
+            <p class="text-xs text-gray-500">Smart Decisions, Better Future</p>
+        </div>
+
+        <nav id="sidebar-nav" class="flex-1 space-y-2.5 relative">
+            <div id="nav-indicator" class="opacity-0"></div>
+
+            <a href="javascript:void(0)" data-url="/dashboard" class="nav-link flex items-center gap-3 p-3 text-gray-400 rounded-lg">
+                <i class="fas fa-chart-line w-5"></i> Dashboard
+            </a>
+
+            <a href="javascript:void(0)" data-url="/risk" class="nav-link flex items-center gap-3 p-3 text-gray-400 rounded-lg">
+                <i class="fas fa-shield-alt w-5"></i> Risk Analyzer
+            </a>
+
+            <a href="javascript:void(0)" data-url="/compare" class="nav-link flex items-center gap-3 p-3 text-white rounded-lg">
+                <i class="fas fa-balance-scale text-sm"></i> Compare Business
+            </a>
+
+            <a href="javascript:void(0)" data-url="/p" class="nav-link flex items-center gap-3 p-3 text-gray-400 rounded-lg">
+                <i class="fas fa-calculator w-5"></i> Profit Calculator 
+            </a>
+
+            <a href="javascript:void(0)" data-url="/reports" class="nav-link flex items-center gap-3 p-3 text-gray-400 rounded-lg">
+                <i class="fas fa-file-invoice w-5"></i> My Reports 
+            </a>
+
+            <a href="javascript:void(0)" data-url="/ideas" class="nav-link flex items-center gap-3 p-3 text-gray-400 rounded-lg">
+                <i class="fas fa-wand-magic-sparkles w-5"></i> Idea Recommender 
+            </a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto">
+        <header class="flex justify-between items-center px-10 py-6 sticky top-0 z-40">
+            <div class="flex items-center gap-4">
+                <i class="fas fa-balance-scale text-sm w-10 h-10 text-indigo-400 bg-indigo-500/20 p-2 rounded-xl border border-indigo-500/30 flex items-center justify-center"></i>
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white">Compare Business</h2>
+                    <p class="text-sm text-gray-400">Evaluate business factors and get instant results</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-panel p-6 shadow-xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="p-2 bg-indigo-500/20 text-indigo-400 rounded-lg"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-gray-100 text-lg">Business 1 Details</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-400 mb-1">Select Business</label>
+                            <select id="biz1-type" class="w-full p-3 rounded-lg">
+                                <option value="Bakery">Bakery</option>
+                                <option value="Tech Startup">Tech Startup</option>
+                                <option value="Cafe">Cafe</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-400 mb-1">Investment (₹)</label>
+                            <input type="number" id="biz1-inv" value="50000" class="w-full p-3 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-400 mb-1">Monthly Revenue (₹)</label>
+                            <input type="number" id="biz1-rev" value="85000" class="w-full p-3 rounded-lg">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 shadow-xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="p-2 bg-emerald-500/20 text-emerald-400 rounded-lg"><i data-lucide="store" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-gray-100 text-lg">Business 2 Details</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-400 mb-1">Select Business</label>
+                            <select id="biz2-type" class="w-full p-3 rounded-lg">
+                                <option value="Clothing Store">Clothing Store</option>
+                                <option value="Ecommerce">Ecommerce</option>
+                                <option value="Tech Shop">Tech Shop</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-400 mb-1">Investment (₹)</label>
+                            <input type="number" id="biz2-inv" value="80000" class="w-full p-3 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-400 mb-1">Monthly Revenue (₹)</label>
+                            <input type="number" id="biz2-rev" value="100000" class="w-full p-3 rounded-lg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-4 mb-10">
+                <button onclick="compareBusiness()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3 rounded-lg flex items-center gap-2 font-semibold shadow-lg active:scale-95">
+                    <i data-lucide="scale" class="w-5 h-5"></i> Compare Now
+                </button>
+                <button onclick="resetForm()" class="bg-white/5 border border-white/10 text-gray-300 px-8 py-3 rounded-lg flex items-center gap-2 font-semibold hover:bg-white/10">
+                    <i data-lucide="refresh-cw" class="w-5 h-5"></i> Reset
+                </button>
+            </div>
+
+            <div class="glass-panel overflow-hidden shadow-2xl">
+                <div class="p-4 border-b border-white/10">
+                    <h3 class="text-xl font-bold text-white">Comparison Result</h3>
+                </div>
+                <table class="w-full text-left custom-table">
+                    <thead class="text-sm uppercase">
+                        <tr>
+                            <th class="p-4">Feature</th>
+                            <th id="res-name-1" class="p-4">Business 1</th>
+                            <th id="res-name-2" class="p-4">Business 2</th>
+                            <th class="p-4">Recommendation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="p-4">Investment</td>
+                            <td id="res-inv-1" class="p-4">50,000</td>
+                            <td id="res-inv-2" class="p-4">80,000</td>
+                            <td id="res-rec-inv" class="p-4">-</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4">Revenue</td>
+                            <td id="res-rev-1" class="p-4">85,000</td>
+                            <td id="res-rev-2" class="p-4">100,000</td>
+                            <td id="res-rec-rev" class="p-4">-</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-white">Monthly Profit</td>
+                            <td id="res-prof-1" class="p-4 text-indigo-400 font-bold">35,000</td>
+                            <td id="res-prof-2" class="p-4 text-emerald-400 font-bold">20,000</td>
+                            <td id="res-rec-prof" class="p-4">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="p-6 bg-emerald-500/10 border-t border-white/10">
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 bg-yellow-500/20 rounded-full flex items-center justify-center text-yellow-400">
+                            <i data-lucide="trophy" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h4 id="winner-text" class="text-xl font-bold text-emerald-400">Analysis Pending</h4>
+                            <p id="winner-desc" class="text-slate-400">Fill details and click compare to see the analysis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            const indicator = document.getElementById('nav-indicator');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sidebarNav = document.getElementById('sidebar-nav');
+
+            function moveIndicator(element) {
+                if (!indicator || !element) return;
+                indicator.style.opacity = '1';
+                indicator.style.top = `${element.offsetTop}px`;
+                indicator.style.height = `${element.offsetHeight}px`;
+            }
+
+            navLinks.forEach(link => {
+                // Restore Hover logic
+                link.addEventListener('mouseenter', () => moveIndicator(link));
+                
+                // Restore Navigation logic
+                link.addEventListener('click', () => {
+                    const url = link.getAttribute('data-url');
+                    if (url && url !== "javascript:void(0)") {
+                        window.location.href = url;
+                    }
+                });
+            });
+
+            // Restore mouseleave logic
+            if (sidebarNav) {
+                sidebarNav.addEventListener('mouseleave', () => {
+                    const activeLink = document.querySelector('.nav-link.text-white');
+                    if (activeLink) moveIndicator(activeLink);
+                });
+            }
+
+            // Set initial position
+            const activeLink = document.querySelector('.nav-link.text-white');
+            if (activeLink) setTimeout(() => moveIndicator(activeLink), 150);
+        });
+
+        function compareBusiness() {
+            const b1Type = document.getElementById('biz1-type').value;
+            const b1Inv = parseFloat(document.getElementById('biz1-inv').value) || 0;
+            const b1Rev = parseFloat(document.getElementById('biz1-rev').value) || 0;
+            const b2Type = document.getElementById('biz2-type').value;
+            const b2Inv = parseFloat(document.getElementById('biz2-inv').value) || 0;
+            const b2Rev = parseFloat(document.getElementById('biz2-rev').value) || 0;
+
+            const b1Prof = b1Rev - b1Inv;
+            const b2Prof = b2Rev - b2Inv;
+
+            document.getElementById('res-name-1').innerText = b1Type;
+            document.getElementById('res-name-2').innerText = b2Type;
+            document.getElementById('res-inv-1').innerText = b1Inv.toLocaleString();
+            document.getElementById('res-inv-2').innerText = b2Inv.toLocaleString();
+            document.getElementById('res-rev-1').innerText = b1Rev.toLocaleString();
+            document.getElementById('res-rev-2').innerText = b2Rev.toLocaleString();
+            document.getElementById('res-prof-1').innerText = b1Prof.toLocaleString();
+            document.getElementById('res-prof-2').innerText = b2Prof.toLocaleString();
+
+            document.getElementById('res-rec-inv').innerHTML = '<span class="px-2 py-1 bg-indigo-500/20 text-indigo-300 text-xs rounded border border-indigo-500/30">Entry Cost</span>';
+            document.getElementById('res-rec-rev').innerHTML = '<span class="px-2 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded border border-emerald-500/30">Revenue</span>';
+            document.getElementById('res-rec-prof').innerHTML = '<span class="px-2 py-1 bg-purple-500/30 text-white text-xs font-bold rounded">Profitability</span>';
+
+            const winnerText = document.getElementById('winner-text');
+            if (b1Prof > b2Prof) { winnerText.innerText = `Winner: ${b1Type}`; }
+            else if (b2Prof > b1Prof) { winnerText.innerText = `Winner: ${b2Type}`; }
+            else { winnerText.innerText = "It's a Tie!"; }
+        }
+
+        function resetForm() {
+            // Reset inputs
+            document.getElementById('biz1-inv').value = "";
+            document.getElementById('biz1-rev').value = "";
+            document.getElementById('biz2-inv').value = "";
+            document.getElementById('biz2-rev').value = "";
+            document.getElementById('biz1-type').selectedIndex = 0;
+            document.getElementById('biz2-type').selectedIndex = 0;
+
+            // Clear table data cells
+            document.getElementById('res-name-1').innerText = "Business 1";
+            document.getElementById('res-name-2').innerText = "Business 2";
+            document.getElementById('res-inv-1').innerText = "";
+            document.getElementById('res-inv-2').innerText = "";
+            document.getElementById('res-rev-1').innerText = "";
+            document.getElementById('res-rev-2').innerText = "";
+            document.getElementById('res-prof-1').innerText = "";
+            document.getElementById('res-prof-2').innerText = "";
+
+            // Reset recommendations
+            document.getElementById('res-rec-inv').innerText = "-";
+            document.getElementById('res-rec-rev').innerText = "-";
+            document.getElementById('res-rec-prof').innerText = "-";
+
+            // Reset Status
+            document.getElementById('winner-text').innerText = "Analysis Pending";
+            document.getElementById('winner-desc').innerText = "Fill details and click compare to see the analysis.";
+        }
+    </script>
+</body>
+</html>

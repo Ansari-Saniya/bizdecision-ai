@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizDecision AI - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            /* Deep Midnight & Indigo Gradient */
+            background: linear-gradient(-45deg, #4369c0, #731c6d, #542e9c, #2ebed4);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Bluish-Purple Neon Glow */
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            background: rgba(30, 41, 59, 0.7);
+            border-color: #8b5cf6;
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.5), 
+                        0 0 50px rgba(37, 99, 235, 0.3),
+                        inset 0 0 15px rgba(139, 92, 246, 0.2);
+        }
+
+        /* Fixing text colors for dark mode visibility */
+        .card-title { color: #f8fafc !important; }
+        .card-text { color: #cbd5e1 !important; }
+        
+        nav {
+            background: rgba(15, 23, 42, 0.8) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-100">
+
+    <nav class="bg-[#2c3e50] text-white px-8 py-4 flex justify-between items-center shadow-lg sticky top-0 z-50">
+        <div class="text-2xl font-bold tracking-tight">BizDecision <span style="color: #818cf8;">AI</span></div>
+        <div class="space-x-6 flex items-center">
+            <a href="#" class="bg-blue-900/40 px-4 py-2 rounded transition border border-blue-500/30">Home</a>
+<a href="javascript:void(0)" onclick="navigate('login')" class="bg-blue-900/40 px-4 py-2 rounded transition border border-blue-500/30">Login Page</a>
+        </div>
+    </nav>
+
+    <header class="text-center mt-12 mb-10">
+        <h1 class="text-4xl font-bold text-white drop-shadow-[0_0_10px_rgba(139,92,246,0.5)]">Welcome, User! 👋</h1>
+        <p class="text-xl text-slate-400 mt-2">Make Smart Business Decisions with Ease.</p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="glass-card p-8 rounded-xl shadow-2xl text-center flex flex-col items-center">
+<i class="fas fa-list-ul text-6xl mb-6 text-slate-950 filter drop-shadow-md"></i>
+                <h3 class="text-xl font-bold mb-2 card-title">Explore Business Categories</h3>
+                <p class="mb-6 card-text">Browse different business options.</p>
+                <button onclick="navigate('category')" class="w-full py-3 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-lg shadow-lg transition-all active:scale-95">View Categories</button>
+            </div>
+
+            <div class="glass-card p-8 rounded-xl shadow-2xl text-center flex flex-col items-center">
+        <i class="fas fa-wand-magic-sparkles text-6xl mb-6 text-yellow-500 filter drop-shadow-md"></i>
+                <h3 class="text-xl font-bold mb-2 card-title">Idea Recommender</h3>
+                <p class="mb-6 card-text">Get personalized business ideas.</p>
+                <button onclick="navigate('ideas')" class="w-full py-3 bg-[#f1c40f] hover:bg-[#f39c12] text-white font-semibold rounded-lg shadow-lg transition-all active:scale-95">Find Ideas</button>
+            </div>
+
+            <div class="glass-card p-8 rounded-xl shadow-2xl text-center flex flex-col items-center">
+        <i class="fas fa-calculator text-6xl mb-6 text-green-500 filter drop-shadow-md"></i>
+                <h3 class="text-xl font-bold mb-2 card-title">Profit Calculator</h3>
+                <p class="mb-6 card-text">Calculate profit and break-even.</p>
+                <button onclick="navigate('p')" class="w-full py-3 bg-[#4caf50] hover:bg-[#388e3c] text-white font-semibold rounded-lg shadow-lg transition-all active:scale-95">Calculate Profit</button>
+            </div>
+
+            <div class="glass-card p-8 rounded-xl shadow-2xl text-center flex flex-col items-center">
+        <i class="fas fa-shield-alt text-6xl mb-6 text-rose-500 filter drop-shadow-md"></i>
+                <h3 class="text-xl font-bold mb-2 card-tdtle">Risk Analyzer</h3>
+                <p class="mb-6 card-text">Assess business risks.</p>
+                <button onclick="navigate('risk')" class="w-full py-3 bg-rose-800 hover:bg-rose-900 text-white font-semibold rounded-lg shadow-lg transition-all active:scale-95">Analyze Risk</button>
+            </div>
+
+            <div class="glass-card p-8 rounded-xl shadow-2xl text-center flex flex-col items-center">
+<i class="fas fa-balance-scale text-6xl mb-6 text-purple-500 filter drop-shadow-md"></i>      
+          <h3 class="text-xl font-bold mb-2 card-title">Compare Businesses</h3>
+                <p class="mb-6 card-text">Compare two business ideas.</p>
+                <button onclick="navigate('compare')" class="w-full py-3 bg-purple-800 hover:bg-purple-900 text-white font-semibold rounded-lg shadow-lg transition-all active:scale-95">Compare Now</button>
+            </div>
+
+            <div class="glass-card p-8 rounded-xl shadow-2xl text-center flex flex-col items-center">
+        <i class="fas fa-file-invoice text-6xl mb-6 text-blue-500 filter drop-shadow-md"></i>
+                <h3 class="text-xl font-bold mb-2 card-title">My Reports</h3>
+                <p class="mb-6 card-text">View your saved reports.</p>
+                <button onclick="navigate('reports')" class="w-full py-3 bg-blue-800 hover:bg-blue-900 text-white font-semibold rounded-lg shadow-lg transition-all active:scale-95">View Reports</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

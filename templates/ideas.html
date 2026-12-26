@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Business Strategy Analyzer - 2026</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">    
+    
+    <style>
+    :root {
+        --text-silver: #c9d1d9;
+        --neon-blue: #58a6ff;
+        --deep-royal: #1f6feb;
+        --glass-bg: rgba(30, 41, 59, 0.4);
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex; 
+        flex-direction: row; 
+        align-items: stretch;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: white;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: linear-gradient(-45deg, #1e096c, #0a4185, #60086c, #042a67);
+        background-size: 400% 400%;
+        animation: gradientMove 15s ease infinite;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* --- SIDEBAR (Standardized to match Risk Analyzer) --- */
+    aside {
+        background: rgba(15, 23, 42, 0.9) !important;
+        backdrop-filter: blur(12px);
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        width: 260px; /* Matched to Risk Module */
+        display: flex;
+        flex-direction: column;
+        padding: 1.25rem 1rem; 
+        flex-shrink: 0;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        box-sizing: border-box;
+        z-index: 100;
+    }
+
+    #nav-indicator {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(90deg, #4F46E5, #7c3aed) !important; 
+        box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+        border-radius: 10px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 14px; /* Space between icon and text */
+        padding: 12px 16px; 
+        color: #94a3b8; 
+        text-decoration: none;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        margin-bottom: 6px;
+        font-size: 0.95rem; /* Matched text size */
+        font-weight: 500;
+        position: relative;
+        z-index: 10;
+    }
+
+    .nav-link i {
+        font-size: 1.1rem; 
+        width: 22px; /* Fixed width ensures text alignment */
+        text-align: center;
+    }
+
+    .nav-link:hover {
+        color: white !important;
+        transform: translateX(4px);
+    }
+
+    .active-link {
+        color: white !important;
+    }
+
+    /* --- MAIN CONTENT --- */
+    main {
+        flex: 1;
+        overflow-y: auto;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    header {
+        width: 100%;
+        background: rgba(15, 23, 42, 0.5);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        padding: 1.2rem 2.5rem;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        justify-content: flex-end; 
+        box-sizing: border-box;
+    }
+
+    .content-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center; 
+        padding: 60px 40px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 4rem;
+        background: linear-gradient(to bottom, #ffffff, var(--deep-royal));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 0;
+        filter: drop-shadow(0 0 10px rgba(88, 166, 255, 0.3));
+    }
+
+    .subtitle {
+        color: var(--text-silver);
+        opacity: 0.7;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+        font-size: 1rem;
+    }
+
+    .analyzer-box {
+        background: var(--glass-bg);
+        backdrop-filter: blur(25px);
+        padding: 50px;
+        border-radius: 32px;
+        width: 100%;
+        max-width: 850px; 
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .input-group { display: flex; flex-direction: column; }
+    label { font-size: 0.75rem; text-transform: uppercase; color: var(--neon-blue); margin-bottom: 10px; font-weight: bold; letter-spacing: 1px;}
+    select { 
+        padding: 16px; 
+        background: rgba(15, 23, 42, 0.9); 
+        color: white; 
+        border: 1px solid rgba(255, 255, 255, 0.1); 
+        border-radius: 14px; 
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    button { 
+        grid-column: span 2; 
+        height: 70px; 
+        background: linear-gradient(135deg, var(--deep-royal), var(--neon-blue)); 
+        border: none; 
+        border-radius: 18px; 
+        color: white; 
+        font-weight: 800; 
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        cursor: pointer; 
+        transition: all 0.3s ease; 
+        margin-top: 15px;
+        box-shadow: 0 10px 25px rgba(31, 111, 235, 0.4);
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(88, 166, 255, 0.5);
+        filter: brightness(1.1);
+    }
+
+    /* RESULT AREA */
+    #resultContainer { width: 100%; max-width: 1000px; display: none; margin-top: 60px; margin-bottom: 100px; }
+    .result-card { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(25px); border-radius: 30px; display: flex; flex-direction: column; border: 1px solid rgba(88, 166, 255, 0.2); overflow: hidden; }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div style="margin-bottom: 2.5rem; padding-left: 0.8rem;">
+            <h2 style="font-size: 1.6rem; color: #fff; margin: 0; font-weight: 800; letter-spacing: -1px;">BizDecision <span style="color: #818cf8;">AI</span></h2>
+            <p style="font-size: 0.65rem; color: #64748b; margin: 0; text-transform: uppercase; letter-spacing: 1px;">Smart Decisions, Better Future</p>
+        </div>
+
+        <nav id="sidebar-nav" style="flex: 1; position: relative;">
+            <div id="nav-indicator" style="opacity: 0;"></div>
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+            <a href="/risk" class="nav-link">
+                <i class="fa-solid fa-shield-halved"></i> Risk Analyzer
+            </a>
+            <a href="/compare" class="nav-link">
+                <i class="fa-solid fa-scale-balanced"></i> Compare Business
+            </a>
+            <a href="/profit" class="nav-link">
+                <i class="fa-solid fa-calculator"></i> Profit Calculator
+            </a>
+            <a href="javascript:void(0)" class="nav-link active-link">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Idea Analyzer
+            </a>
+            <a href="/reports" class="nav-link">
+                <i class="fa-solid fa-file-lines"></i> My Reports
+            </a>
+            <a href="/category" class="nav-link">
+                <i class="fa-solid fa-list-ul"></i> Business Categories
+            </a>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <a href="{{ url_for('dashboard') }}" style="color: var(--text-silver); text-decoration: none; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); padding: 8px 20px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1);">
+                Back to Home
+            </a> 
+        </header>
+
+        <div class="content-wrapper">
+            <h1>IDEA RECOMMENDER</h1>
+            <p class="subtitle">AI-POWERED PERSONALIZED BUSINESS SUGGESTION</p>
+
+            <div class="analyzer-box">
+                <div class="input-group">
+                    <label>Interest Sector</label>
+                    <select id="interest">
+                        <option value="food">Food & Beverage</option>
+                        <option value="tech">Technology & Software</option>
+                        <option value="fashion">Fashion & Lifestyle</option>
+                        <option value="education">Education & Coaching</option>
+                        <option value="fitness">Health & Fitness</option>
+                        <option value="creative">Creative Arts & Media</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Current Skillset</label>
+                    <select id="skill">
+                        <option value="1">Beginner (Level 1)</option>
+                        <option value="3">Intermediate (Level 3)</option>
+                        <option value="5">Expert (Level 5)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Budget Range</label>
+                    <select id="budget">
+                        <option value="1">Low ($0 - $500)</option>
+                        <option value="3">Medium ($2k - $10k)</option>
+                        <option value="5">High ($25k+)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Time Commitment</label>
+                    <select id="time">
+                        <option value="1">Part-Time (Side Hustle)</option>
+                        <option value="3">Full-Time (Main Focus)</option>
+                    </select>
+                </div>
+
+                <button onclick="analyzeBusiness()">Generate Expert Report</button>
+            </div>
+
+            <div id="resultContainer">
+                <div class="result-card" style="padding: 40px; gap: 20px;">
+                    <div style="display: flex; gap: 30px; align-items: start;">
+                        <img id="mainImg" src="" style="width: 300px; height: 200px; object-fit: cover; border-radius: 20px; display: none; border: 1px solid rgba(255,255,255,0.2);">
+                        <div>
+                            <h2 id="resTitle" style="font-size: 2.5rem; margin: 0; color: var(--neon-blue);"></h2>
+                            <p id="resDesc" style="font-size: 1.1rem; color: white; margin-top: 10px;"></p>
+                        </div>
+                    </div>
+
+                    <div style="grid-template-columns: 1fr 1fr 1fr; display: grid; gap: 20px; margin-top: 20px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 15px;">
+                        <div>
+                            <label>Difficulty</label>
+                            <div id="statDiff" style="font-weight: bold; font-size: 1.2rem;"></div>
+                        </div>
+                        <div>
+                            <label>ROI Timeline</label>
+                            <div id="statROI" style="font-weight: bold; font-size: 1.2rem;"></div>
+                        </div>
+                        <div>
+                            <label>Scalability</label>
+                            <div id="statScale" style="font-weight: bold; font-size: 1.2rem;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h3 style="color: var(--neon-blue); text-transform: uppercase; font-size: 0.9rem;">Market Outlook 2026</h3>
+                        <p id="resMarket" style="font-style: italic; opacity: 0.8;"></p>
+                    </div>
+
+                    <div style="margin-top: 10px;">
+                        <h3 style="color: var(--neon-blue); text-transform: uppercase; font-size: 0.9rem;">Execution Roadmap</h3>
+                        <ul id="resSteps" style="padding-left: 20px; color: var(--text-silver);"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='ideas.js') }}"></script>
+</body>
+</html>
