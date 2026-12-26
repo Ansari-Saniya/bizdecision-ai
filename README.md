@@ -9,6 +9,9 @@ I was responsible for running the project during the presentation.
 ## Technologies
 HTML, Tailwind CSS, JavaScript, Python Flask, MySQL, Google Gemini API.
 
+## ER Diagram
+![ER diagram of BizDecision AI](ER-diagram.png)
+
 ## Team and my role
 This was a group project with 4 members.
 
